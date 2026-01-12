@@ -9,16 +9,13 @@ Simulator hỗ trợ đầy đủ các lệnh Cisco IOS cơ bản như show runn
 Toàn bộ hệ thống được triển khai theo kiến trúc multi-container, sử dụng Docker Compose để orchestration, giúp dễ dàng deploy, scale và quản lý. 
 Các container hoạt động trong isolated networking, tăng tính bảo mật, hạn chế xung đột và đảm bảo sự ổn định cho hệ thống.
 
-<img width="1472" height="754" alt="image" src="https://github.com/user-attachments/assets/2ce778cf-4b88-4bba-9f9b-7847abb21679" />
+Link video Demo:
+
+https://youtu.be/XbQ0PXjj2PY
 
 
-<img width="1462" height="286" alt="image" src="https://github.com/user-attachments/assets/2daea272-5ae1-48f1-a205-f181b590b97e" />
+File config được lưu ở đường dẫn sau:
 
 
-<img width="1473" height="293" alt="image" src="https://github.com/user-attachments/assets/0ec24946-99bb-4cc0-acc2-7b93a7ad82c1" />
+<img width="1239" height="578" alt="image" src="https://github.com/user-attachments/assets/2277e9fd-5e45-4586-94c9-d7fc750623c4" />
 
-
-<img width="1883" height="901" alt="image" src="https://github.com/user-attachments/assets/d324d7ae-d758-43f4-b829-e740f906fe29" />
-
-
-<img width="1906" height="314" alt="image" src="https://github.com/user-attachments/assets/23a0b680-2999-47d7-82b0-15b39ccc5fa6" />
