@@ -1,3 +1,7 @@
+
+**#Cisco-Router-Backup-System-v-i-Docker**
+
+
 Hệ thống được xây dựng theo mô hình Docker-based hiện đại, kết hợp giữa mô phỏng router Cisco và tự động backup cấu hình mạng, phù hợp cho mục đích học tập, lab thực hành và triển khai nội bộ. 
 Giải pháp hỗ trợ backup tự động theo lịch (cron) với thời gian mặc định vào 2 giờ sáng mỗi ngày, giúp đảm bảo cấu hình mạng luôn được sao lưu định kỳ mà không cần thao tác thủ công. 
 Hệ thống cho phép backup song song nhiều router cùng lúc, giúp tiết kiệm thời gian và tối ưu hiệu suất. Nội dung backup bao gồm running-config, startup-config và thông tin version của router, đảm bảo đầy đủ dữ liệu cần thiết để phục hồi khi xảy ra sự cố. 
