@@ -1,0 +1,93 @@
+# docker-compose.yml - VERSION ĐƠN GIẢN HƠN
+version: '3.8'
+
+services:
+  # Router 1 - Core Router
+  router-core:
+    image: python:3.11-slim
+    container_name: router-core
+    ports:
+      - "2221:23"
+    volumes:
+      - ./router-sim:/app
+      - ./router-configs:/app/configs
+    working_dir: /app
+    environment:
+      - ROUTER_NAME=Core-Router
+      - ROUTER_IP=10.0.1.1
+    command: python /app/router_simulator.py
+    networks:
+      - backup-network
+    healthcheck:
+      test: ["CMD-SHELL", "python -c 'import socket; s=socket.socket(); s.connect((\"localhost\", 23)); s.close()'"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Router 2 - Distribution Router
+  router-dist:
+    image: python:3.11-slim
+    container_name: router-dist
+    ports:
+      - "2222:23"
+    volumes:
+      - ./router-sim:/app
+      - ./router-configs:/app/configs
+    working_dir: /app
+    environment:
+      - ROUTER_NAME=Distribution-Router
+      - ROUTER_IP=10.0.2.1
+    command: python /app/router_simulator.py
+    networks:
+      - backup-network
+    healthcheck:
+      test: ["CMD-SHELL", "python -c 'import socket; s=socket.socket(); s.connect((\"localhost\", 23)); s.close()'"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Router 3 - Access Router
+  router-access:
+    image: python:3.11-slim
+    container_name: router-access
+    ports:
+      - "2223:23"
+    volumes:
+      - ./router-sim:/app
+      - ./router-configs:/app/configs
+    working_dir: /app
+    environment:
+      - ROUTER_NAME=Access-Router
+      - ROUTER_IP=10.0.3.1
+    command: python /app/router_simulator.py
+    networks:
+      - backup-network
+    healthcheck:
+      test: ["CMD-SHELL", "python -c 'import socket; s=socket.socket(); s.connect((\"localhost\", 23)); s.close()'"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Service backup tất cả routers
+  cisco-backup:
+    build: .
+    container_name: cisco-backup
+    depends_on:
+      router-core:
+        condition: service_healthy
+      router-dist:
+        condition: service_healthy
+      router-access:
+        condition: service_healthy
+    volumes:
+      - ./backups:/app/backups
+      - ./logs:/app/logs
+      - ./routers.yaml:/app/routers.yaml
+    environment:
+      - BACKUP_SCHEDULE=0 2 * * *
+    networks:
+      - backup-network
+
+networks:
+  backup-network:
+    driver: bridge

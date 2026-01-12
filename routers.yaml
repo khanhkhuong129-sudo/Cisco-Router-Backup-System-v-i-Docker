@@ -1,0 +1,24 @@
+routers:
+  - name: Core-Router
+    host: router-core
+    port: 23
+    device_type: generic_telnet
+    username: admin
+    password: cisco123
+    secret: cisco123
+
+  - name: Distribution-Router
+    host: router-dist
+    port: 23
+    device_type: generic_telnet
+    username: admin
+    password: cisco123
+    secret: cisco123
+
+  - name: Access-Router
+    host: router-access
+    port: 23
+    device_type: generic_telnet
+    username: admin
+    password: cisco123
+    secret: cisco123
